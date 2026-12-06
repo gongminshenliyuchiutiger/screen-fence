@@ -1,0 +1,8 @@
+{
+    "version": 2,
+    "app_settings": {
+        "hide_native_desktop": false,
+        "include_public_desktop": true
+    },
+    "fences": []
+}

@@ -1,11 +1,17 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_data_files
 
+qtawesome_datas = collect_data_files('qtawesome')
+extra_datas = [
+    ('image/LiyuChillGuy.svg', 'image'),
+    ('image/app_icon.ico', 'image'),
+]
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=qtawesome_datas + extra_datas,
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -23,6 +29,7 @@ exe = EXE(
     a.datas,
     [],
     name='screen-fence',
+    icon='image/app_icon.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
